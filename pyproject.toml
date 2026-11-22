@@ -1,0 +1,7 @@
+[project]
+name = "whatsapp-clinic-agent"
+version = "0.1.0"
+description = "WhatsApp webhook for Smile Dental Clinic, Pune"
+readme = "README.md"
+requires-python = ">=3.14.7"
+dependencies = ["fastapi", "uvicorn"]
