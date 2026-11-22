@@ -1,0 +1,39 @@
+{
+  "name": "Smile Dental Clinic",
+  "city": "Pune",
+  "address": "2nd Floor, Sunshine Plaza, near Nal Stop, Karve Road, Erandwane, Pune 411004 (fictional demo address)",
+  "timezone": "Asia/Kolkata",
+  "hours": {
+    "monday": [{"opens": "10:00", "closes": "14:00"}, {"opens": "15:00", "closes": "19:00"}],
+    "tuesday": [{"opens": "10:00", "closes": "14:00"}, {"opens": "15:00", "closes": "19:00"}],
+    "wednesday": [{"opens": "10:00", "closes": "14:00"}, {"opens": "15:00", "closes": "19:00"}],
+    "thursday": [{"opens": "10:00", "closes": "14:00"}, {"opens": "15:00", "closes": "19:00"}],
+    "friday": [{"opens": "10:00", "closes": "14:00"}, {"opens": "15:00", "closes": "19:00"}],
+    "saturday": [{"opens": "10:00", "closes": "15:00"}],
+    "sunday": []
+  },
+  "booking": {
+    "slot_minutes": 30,
+    "days_ahead": 60
+  },
+  "price_note": "Prices are estimates in INR. The dentist confirms the final fee after an examination. Estimates cover one tooth or the stated unit where applicable.",
+  "services": [
+    {"name": "Dental consultation", "unit": "per visit", "min_inr": 400, "max_inr": 700},
+    {"name": "Teeth cleaning and polishing (scaling)", "unit": "per session", "min_inr": 1200, "max_inr": 2500},
+    {"name": "Tooth-coloured filling", "unit": "per tooth", "min_inr": 1200, "max_inr": 3500},
+    {"name": "Root canal treatment", "unit": "per tooth, crown priced separately", "min_inr": 4500, "max_inr": 8500},
+    {"name": "Dental crown", "unit": "per tooth", "min_inr": 4500, "max_inr": 14000},
+    {"name": "Simple tooth extraction", "unit": "per tooth", "min_inr": 1500, "max_inr": 3500},
+    {"name": "Children's dental check-up", "unit": "per visit", "min_inr": 400, "max_inr": 800},
+    {"name": "Dental X-ray", "unit": "per small intraoral image", "min_inr": 300, "max_inr": 700}
+  ],
+  "faqs": [
+    {"question": "Do you accept walk-ins?", "answer": "Walk-ins depend on availability. Booking ahead is recommended."},
+    {"question": "What should I bring to my first visit?", "answer": "Bring any existing dental records or X-rays and a list of medications you take. Please arrive 10 minutes early."},
+    {"question": "Which payment methods do you accept?", "answer": "Cash, UPI and major debit or credit cards."},
+    {"question": "Do you offer cashless insurance billing?", "answer": "The clinic can provide an itemised receipt for reimbursement. Cashless billing is unavailable."},
+    {"question": "Can I cancel an appointment on WhatsApp?", "answer": "Yes. Ask to cancel and provide the booking ID from your confirmation if needed. There is no cancellation fee."},
+    {"question": "How do I reschedule?", "answer": "Check availability for the new date, cancel your old booking and book the new slot."},
+    {"question": "Is parking available?", "answer": "Limited paid parking is available near the building. Nal Stop Metro Station is nearby."}
+  ]
+}

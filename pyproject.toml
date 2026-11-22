@@ -1,7 +1,22 @@
 [project]
 name = "whatsapp-clinic-agent"
 version = "0.1.0"
-description = "WhatsApp webhook for Smile Dental Clinic, Pune"
+description = "WhatsApp booking assistant for Smile Dental Clinic, Pune"
 readme = "README.md"
 requires-python = ">=3.14.7"
-dependencies = ["fastapi", "uvicorn"]
+dependencies = [
+    "alembic",
+    "fastapi",
+    "httpx",
+    "openai",
+    "openai-agents",
+    "pydantic",
+    "sqlalchemy>=2",
+    "uvicorn",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
