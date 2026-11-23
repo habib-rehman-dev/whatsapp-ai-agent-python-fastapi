@@ -12,11 +12,10 @@ from openai import AsyncOpenAI
 from pydantic import ValidationError
 from sqlalchemy.exc import OperationalError
 
-from clinic import Clinic, load_clinic
-from clinic_agent import ClinicContext, create_assistant, reply_to_event
-from storage import Storage, database_path
-from whatsapp import Settings, Webhook, WhatsApp
-
+from .clinic import Clinic, load_clinic
+from .clinic_agent import ClinicContext, create_assistant, reply_to_event
+from .storage import Storage, database_path
+from .whatsapp import Settings, Webhook, WhatsApp
 
 logger = logging.getLogger(__name__)
 

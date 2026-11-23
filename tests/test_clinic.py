@@ -16,9 +16,9 @@ from alembic.config import Config
 from openai.types.responses import ResponseFunctionToolCall, ResponseOutputMessage, ResponseOutputText
 from sqlalchemy import select
 
-import main
-from clinic import ROOT, load_clinic
-from storage import Appointment, Message, Storage
+from whatsapp_clinic_agent import main
+from whatsapp_clinic_agent.clinic import ROOT, load_clinic
+from whatsapp_clinic_agent.storage import Appointment, Message, Storage
 
 
 SECRET = "test-app-secret"

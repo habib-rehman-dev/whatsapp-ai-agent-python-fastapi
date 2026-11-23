@@ -7,13 +7,23 @@ from uuid import uuid4
 from alembic.config import Config
 from alembic.migration import MigrationContext
 from alembic.script import ScriptDirectory
-from sqlalchemy import Date, Float, Index, Text, URL, create_engine, delete, inspect, select, text
+from sqlalchemy import (
+    URL,
+    Date,
+    Float,
+    Index,
+    Text,
+    create_engine,
+    delete,
+    inspect,
+    select,
+    text,
+)
 from sqlalchemy.dialects.sqlite import insert
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import DeclarativeBase, Mapped, aliased, mapped_column, sessionmaker
 
-from clinic import ROOT
-
+from .clinic import ROOT
 
 HISTORY_LIMIT = 20
 

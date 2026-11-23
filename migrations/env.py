@@ -1,6 +1,6 @@
 from alembic import context
 
-from storage import Base, database_path, sqlite_engine
+from whatsapp_clinic_agent.storage import Base, database_path, sqlite_engine
 
 
 engine = sqlite_engine(database_path())

@@ -2,6 +2,8 @@
 
 A WhatsApp receptionist for the fictional Smile Dental Clinic in Pune. It answers questions about the clinic, shows available times, and books or cancels appointments. Edit [clinic.json](clinic.json) to change the address, hours, services, prices, FAQs, or booking schedule.
 
+The application lives in [src/whatsapp_clinic_agent](src/whatsapp_clinic_agent). The FastAPI entry point is [main.py](src/whatsapp_clinic_agent/main.py).
+
 ## Set up and run locally
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/). Run the following from the repository root. `uv` uses the Python version in `.python-version`.
@@ -29,7 +31,7 @@ uv run --locked --env-file .env alembic upgrade head
 uv run --locked --env-file .env alembic current
 
 # Start one worker for the local database and message queue.
-uv run --locked --env-file .env uvicorn main:app --host 127.0.0.1 --port 8000 --workers 1
+uv run --locked --env-file .env uvicorn whatsapp_clinic_agent.main:app --app-dir src --host 127.0.0.1 --port 8000 --workers 1
 ```
 
 The app checks the SQLite file and migration revision at startup. SQLite stores appointments and the latest 20 successfully exchanged messages per WhatsApp phone-number ID (`wa_id`), including both sides of the conversation. Those messages are passed to the OpenAI agent on the next turn. Inbound text is queued before acknowledgment. A retry reuses a prepared reply or committed appointment outcome.
@@ -37,9 +39,11 @@ The app checks the SQLite file and migration revision at startup. SQLite stores 
 ## Connect a real phone
 
 1. In Meta's **WhatsApp → API Setup**, choose the test sender, add your phone as a test recipient, and send the test message to open the chat. [Meta Cloud API setup](https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started)
-2. With the server running, expose port 8000 over HTTPS. For example, if ngrok is configured locally, run `ngrok http 8000` in another terminal.
-3. In the WhatsApp use case's **Configuration** panel, set the callback to your HTTPS URL followed by `/webhook`, enter the verify token from `.env`, and subscribe to the `messages` field for the WhatsApp Business Account. [Meta webhook setup](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/create-webhook-endpoint)
+2. With Uvicorn running, start the tunnel in a second terminal with `ngrok http 8000`. Copy the HTTPS forwarding address printed by ngrok. [ngrok setup](https://ngrok.com/docs/start)
+3. In the WhatsApp use case's **Configuration** panel, paste the HTTPS forwarding address with `/webhook` appended into **Callback URL**. For example, if ngrok shows `https://smile-demo.ngrok-free.app`, enter `https://smile-demo.ngrok-free.app/webhook`. Paste `WHATSAPP_VERIFY_TOKEN` from `.env` into **Verify token**. After verification, subscribe to `messages`. [Meta webhook setup](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/create-webhook-endpoint)
 4. From the test recipient phone, open the WhatsApp chat with the test sender and run the walkthrough below.
+
+The local endpoint is `http://127.0.0.1:8000/webhook`. Meta calls the public HTTPS URL, and ngrok forwards each request to the local endpoint.
 
 ### Sample messages
 
