@@ -21,9 +21,10 @@ Open `.env` and fill in these values.
 | `WHATSAPP_VERIFY_TOKEN` | A random string you choose, for example with `openssl rand -hex 32`. Enter the same value in Meta's webhook configuration. |
 | `WHATSAPP_ACCESS_TOKEN` | The access token from WhatsApp **API Setup** for the phone number. Use a fresh one for the phone test. |
 | `WHATSAPP_PHONE_NUMBER_ID` | The **Phone number ID** shown in **API Setup**. |
-| `OPENAI_API_KEY` | An API key for an OpenAI project with access to `OPENAI_MODEL`. |
+| `GROQ_API_KEY` | An API key from Groq. |
+| `GROQ_MODEL` | The Groq model ID. Defaults to `qwen/qwen3.8-27b`. |
 
-The examples default to `gpt-5-mini`, Graph API `v26.0`, and the local `clinic.sqlite3` file. If you change `CLINIC_DB_PATH`, create its parent directory before running the migration.
+The examples default to `qwen/qwen3.8-27b`, Graph API `v26.0`, and the local `clinic.sqlite3` file. If you change `CLINIC_DB_PATH`, create its parent directory before running the migration.
 
 ```sh
 # Create the SQLite file and apply the initial schema.
@@ -34,7 +35,7 @@ uv run --locked --env-file .env alembic current
 uv run --locked --env-file .env uvicorn whatsapp_clinic_agent.main:app --app-dir src --host 127.0.0.1 --port 8000 --workers 1
 ```
 
-The app checks the SQLite file and migration revision at startup. SQLite stores appointments and the latest 20 successfully exchanged messages per WhatsApp phone-number ID (`wa_id`), including both sides of the conversation. Those messages are passed to the OpenAI agent on the next turn. Inbound text is queued before acknowledgment. A retry reuses a prepared reply or committed appointment outcome.
+The app checks the SQLite file and migration revision at startup. SQLite stores appointments and the latest 20 successfully exchanged messages per WhatsApp phone-number ID (`wa_id`), including both sides of the conversation. Those messages are passed to the Groq-backed agent on the next turn. Inbound text is queued before acknowledgment. A retry reuses a prepared reply or committed appointment outcome.
 
 ## Connect a real phone
 

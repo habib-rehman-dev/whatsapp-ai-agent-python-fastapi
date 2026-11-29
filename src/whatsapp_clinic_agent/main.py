@@ -46,6 +46,7 @@ async def process_messages(
                 storage.save_reply(event.id, reply)
             await whatsapp.send_text(event.wa_id, reply)
             storage.complete(event.id)
+            logger.info("Sent reply for inbound event %s.", event.id)
         except Exception as exc:
             status_code = getattr(exc, "status_code", None)
             if isinstance(exc, httpx.HTTPStatusError):
@@ -72,10 +73,15 @@ async def lifespan(app: FastAPI):
         app.state.wake = asyncio.Event()
         async with (
             httpx.AsyncClient(timeout=10) as graph_client,
-            AsyncOpenAI(api_key=settings.openai_api_key, timeout=20, max_retries=0) as openai_client,
+            AsyncOpenAI(
+                api_key=settings.groq_api_key,
+                base_url="https://api.groq.com/openai/v1",
+                timeout=20,
+                max_retries=0,
+            ) as groq_client,
         ):
             whatsapp = WhatsApp(graph_client, settings)
-            assistant = create_assistant(OpenAIResponsesModel(settings.model, openai_client))
+            assistant = create_assistant(OpenAIResponsesModel(settings.model, groq_client))
             worker = asyncio.create_task(
                 process_messages(storage, clinic, assistant, whatsapp, app.state.wake)
             )
@@ -129,4 +135,7 @@ async def receive_webhook(request: Request):
     request.app.state.storage.enqueue(events)
     if events:
         request.app.state.wake.set()
+        logger.info("Queued %d matching incoming text message(s).", len(events))
+    else:
+        logger.info("Webhook accepted with no matching incoming text messages.")
     return {"status": "ok"}

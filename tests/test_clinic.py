@@ -92,7 +92,7 @@ async def integration(database, monkeypatch):
         "WHATSAPP_VERIFY_TOKEN": "test-verify",
         "WHATSAPP_ACCESS_TOKEN": "test-access",
         "WHATSAPP_PHONE_NUMBER_ID": PHONE_ID,
-        "OPENAI_API_KEY": "test-openai",
+        "GROQ_API_KEY": "test-groq",
     }.items():
         monkeypatch.setenv(key, value)
     model = ScriptedModel()

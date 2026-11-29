@@ -11,7 +11,7 @@ class Settings:
     verify_token: str = field(repr=False)
     access_token: str = field(repr=False)
     phone_number_id: str
-    openai_api_key: str = field(repr=False)
+    groq_api_key: str = field(repr=False)
     graph_version: str
     model: str
 
@@ -28,9 +28,9 @@ class Settings:
             verify_token=required("WHATSAPP_VERIFY_TOKEN"),
             access_token=required("WHATSAPP_ACCESS_TOKEN"),
             phone_number_id=required("WHATSAPP_PHONE_NUMBER_ID"),
-            openai_api_key=required("OPENAI_API_KEY"),
+            groq_api_key=required("GROQ_API_KEY"),
             graph_version=os.environ.get("WHATSAPP_GRAPH_API_VERSION") or "v26.0",
-            model=os.environ.get("OPENAI_MODEL") or "gpt-5-mini",
+            model=os.environ.get("GROQ_MODEL") or "qwen/qwen3.8-27b",
         )
 
 
